@@ -1,0 +1,12 @@
+{
+  "name": "reddit-lead-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that finds Reddit posts from people stuck on the problem your product solves, and drafts replies you post yourself.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/lib.test.mjs"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Lead Finder",
+  "version": "1.0.0",
+  "description": "Finds Reddit posts from people stuck on the problem your product solves, and drafts a reply you post yourself.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://arctic-shift.photon-reddit.com/*",
+    "https://api.cloudflare.com/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Reddit Lead Finder: open the side panel"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "options_page": "options.html"
+}

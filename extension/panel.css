@@ -1,0 +1,209 @@
+/* Reddit Lead Finder · side panel styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --panel: #f7f6f4;
+  --panel2: #fdfcfb;
+  --line: #e4e1dc;
+  --line2: #d3cfc8;
+  --t1: #1c1a17;      /* body text */
+  --t2: #5a544c;      /* secondary text */
+  --dim: #8c857b;     /* muted text */
+  --amber: #b5762a;   /* accent */
+  --amber-bg: #fdf6e9;
+  --green: #2f7d4f;
+  --red: #b8442f;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--t1);
+  font: 15px/1.65 -apple-system, "SF Pro Text", system-ui, sans-serif;
+  padding: 16px 16px 28px;
+}
+
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+h1 { font: italic 700 24px/1.15 Georgia, serif; letter-spacing: .2px; }
+.ver { font: 400 11px/1 -apple-system, sans-serif; color: var(--dim); margin-left: 6px; font-style: normal; }
+
+.ghost {
+  background: none; border: 1px solid var(--line2); color: var(--t2);
+  padding: 5px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
+}
+.ghost:hover { color: var(--t1); border-color: var(--dim); background: var(--panel); }
+
+label { display: block; font-size: 13px; color: var(--t2); margin-bottom: 7px; font-weight: 500; }
+.row { display: flex; gap: 8px; }
+
+input[type=text] {
+  flex: 1; min-width: 0;
+  background: #fff; border: 1.5px solid var(--line2); border-radius: 8px;
+  color: var(--t1); padding: 11px 13px; font-size: 15px; font-family: inherit;
+}
+input[type=text]:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 2px rgba(181,118,42,.12); }
+input[type=text]::placeholder { color: #b0a99f; }
+
+button:not(.ghost) {
+  background: var(--amber); color: #fff; border: 0; border-radius: 8px;
+  padding: 11px 20px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+button:not(.ghost):hover { background: #a86a17; }
+button:disabled { opacity: .45; cursor: default; }
+
+.hint { color: var(--dim); font-size: 13px; margin-top: 9px; line-height: 1.65; }
+.hint b { color: var(--t2); }
+
+/* progress */
+#status { margin-top: 18px; }
+.bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+#barfill { height: 100%; width: 0; background: var(--amber); transition: width .4s ease; }
+.statrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 11px; }
+#statusText { font-size: 15px; color: var(--t1); font-weight: 500; flex: 1; }
+.stopbtn {
+  background: #fff !important; border: 1px solid var(--line2) !important; color: var(--t2) !important;
+  font-size: 13px !important; padding: 6px 14px !important; border-radius: 6px; cursor: pointer;
+  font-weight: 500 !important; white-space: nowrap; flex: 0 0 auto;
+}
+.stopbtn:hover { border-color: var(--red) !important; color: var(--red) !important; }
+/* elapsed timer: keeps ticking so you can tell the run is alive */
+.elapsed { margin-top: 6px; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.errhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.errx { background: none !important; border: 0 !important; color: var(--dim) !important;
+  font-size: 20px !important; line-height: 1; padding: 0 4px !important; cursor: pointer; font-weight: 400 !important; }
+.errx:hover { color: var(--t1) !important; }
+.meta { margin-top: 10px; font-size: 13.5px; color: var(--t2); line-height: 1.7; }
+.meta code {
+  background: var(--panel); border: 1px solid var(--line); padding: 3px 8px; border-radius: 5px;
+  font: 12.5px/1.5 -apple-system, "PingFang SC", sans-serif; color: var(--t2);
+  margin-right: 5px; display: inline-block; margin-bottom: 5px;
+}
+
+/* errors */
+#err { margin-top: 16px; padding: 13px 15px; background: #fdf0ed; border: 1px solid #f0cfc7; border-radius: 8px; }
+.errtitle { color: var(--red); font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+#errText { color: var(--t2); font-size: 13.5px; word-break: break-word; line-height: 1.6; }
+
+/* results */
+#results { margin-top: 20px; }
+.rhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 11px; gap: 10px; }
+#rcount { font-size: 15px; color: var(--green); font-weight: 700; }
+.dim { color: var(--dim); font-size: 12.5px; }
+
+#list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+#list li {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 15px;
+}
+.ptitle { font-size: 15px; line-height: 1.5; margin-bottom: 5px; font-weight: 500; }
+.ptitle a { color: var(--t1); text-decoration: none; }
+.ptitle a:hover { color: var(--amber); text-decoration: underline; }
+.pmeta { font-size: 12.5px; color: var(--dim); display: flex; gap: 11px; flex-wrap: wrap; margin-bottom: 10px; }
+.pacts { display: flex; gap: 8px; }
+.pacts button { font-size: 13px; padding: 7px 14px; border-radius: 6px; font-weight: 500; }
+.pacts .sec { background: #fff; border: 1px solid var(--line2); color: var(--t2); cursor: pointer; }
+.pacts .sec:hover { border-color: var(--amber); color: var(--amber); }
+
+.draft {
+  margin-top: 11px; padding: 12px 14px; background: #fff;
+  border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 8px 8px 0 0;
+  font-size: 14px; line-height: 1.7; color: var(--t2); white-space: pre-wrap;
+}
+/* translations */
+.tr { font-size: 14px; color: var(--t2); margin: 0 0 8px; line-height: 1.6; }
+.draft-tr {
+  padding: 12px 14px; background: #f6faf7; border: 1px solid var(--line);
+  border-left: 3px solid var(--green); border-top: 0; border-radius: 0 0 8px 8px;
+  font-size: 14px; line-height: 1.75; color: var(--t1); white-space: pre-wrap;
+}
+.body-tr {
+  margin: 6px 0 10px; padding: 11px 13px; background: var(--panel);
+  border-radius: 8px; font-size: 13.5px; line-height: 1.7; color: var(--t2);
+}
+.body-tr b { display: block; color: var(--t1); font-size: 12px; margin-bottom: 5px; font-weight: 700; }
+.draftfoot { margin-top: 9px; display: flex; gap: 10px; align-items: center; }
+.badge { font-size: 12px; color: var(--dim); }
+
+/* keyword picker */
+#kwbox { margin-top: 20px; }
+#kwlist { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+li.kw {
+  display: flex; align-items: center; gap: 11px; cursor: pointer;
+  background: var(--panel2); border: 1.5px solid var(--line); border-radius: 8px; padding: 11px 13px;
+  transition: border-color .15s, background .15s;
+}
+li.kw:hover { border-color: var(--line2); background: var(--panel); }
+li.kw.on { border-color: var(--amber); background: var(--amber-bg); }
+/* no recent posts in the sample: dimmed, still selectable */
+li.kw.cold { opacity: .5; }
+li.kw.cold:hover { opacity: .8; }
+li.kw.cold.on { opacity: 1; }
+.chk {
+  width: 20px; height: 20px; flex: 0 0 20px; border: 1.5px solid var(--line2); border-radius: 5px;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; background: #fff;
+}
+li.kw.on .chk { border-color: var(--amber); background: var(--amber); }
+.kwtext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.kwname { font-size: 15px; color: var(--t1); font-weight: 500; }
+.kwstat { font-size: 12.5px; color: var(--dim); }
+.kwstat b { color: var(--green); font-weight: 700; }
+
+button.wide { width: 100%; padding: 13px; font-size: 15px; }
+
+footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+footer .dim { font-size: 12.5px; }
+
+/* cap line length in a wide side panel */
+@media (min-width: 520px) {
+  body { padding: 20px 24px 32px; }
+  h1 { font-size: 26px; }
+}
+
+/* rules check: why a draft does or doesn't mention your product */
+.comply { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; }
+.comply b { display: block; font-weight: 600; margin-bottom: 2px; }
+.comply span { color: var(--t2); font-size: 12.5px; }
+.comply.ok    { background: #f2f8f4; border: 1px solid #cfe4d6; }
+.comply.ok b  { color: var(--green); }
+.comply.warn  { background: #fdf7ec; border: 1px solid #ecdcbe; }
+.comply.warn b{ color: #9a6a12; }
+.comply.block { background: #fdf0ed; border: 1px solid #f0cfc7; }
+.comply.block b { color: var(--red); }
+
+/* lookup failed: must not look like "nobody posts this" */
+li.kw.unknown { border-color: #e8c9b8; background: #fdf6f2; opacity: 1; }
+li.kw.unknown .kwstat { color: var(--red); }
+
+/* detected audience: shown early so a wrong guess can be stopped */
+.aud { margin-top: 7px; padding: 8px 11px; background: var(--amber-bg); border: 1px solid #ecdcbe;
+       border-radius: 7px; font-size: 13px; line-height: 1.6; }
+.aud b { color: var(--t1); font-weight: 700; }
+.aud span { color: var(--dim); font-size: 12px; }
+.aud .audtip { display: block; margin-top: 2px; }
+.dropped { margin-top: 7px; font-size: 12.5px; color: var(--dim); }
+.dropped code { opacity: .7; text-decoration: line-through; }
+
+/* queued: distinct from 'checked, zero' and 'lookup failed' */
+li.kw.pending { opacity: .45; border-style: dashed; }
+li.kw.pending .kwstat { color: var(--dim); font-style: italic; }
+
+/* the rule sentence the check relied on */
+.comply .crule { display: block; margin-top: 5px; font-size: 12px; color: var(--dim); font-style: italic; }
+.comply .cwarn { display: block; margin-top: 5px; font-size: 12px; color: var(--red); font-style: normal; }
+
+/* sample titles from the probe */
+.kwsample { display: block; margin-top: 5px; font-size: 12px; line-height: 1.55; color: var(--dim);
+  font-style: italic; overflow: hidden; }
+li.kw.on .kwsample { color: var(--t2); }
+
+/* posts you already copied a draft for: dimmed, not hidden */
+#list li.replied { opacity: .62; }
+#list li.replied:hover { opacity: 1; }
+.donetag { font-size: 12px; color: var(--green); margin-bottom: 6px; font-weight: 600; }
+
+/* options page and replied-list buttons */
+.setup-note { background: var(--amber-bg); border: 1px solid var(--line2); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; color: var(--t2); }
+.setup-note a { color: var(--amber); }
+footer .links { display: flex; gap: 10px; margin-top: 6px; }
+footer .links button { background: none; border: none; color: var(--t2); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }

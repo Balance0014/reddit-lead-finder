@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reddit Lead Finder</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>Reddit Lead Finder <span id="ver" class="ver"></span></h1>
+    <button id="reset" class="ghost" title="Clear this run and start over">Reset</button>
+  </header>
+
+  <div id="needSetup" class="setup-note" hidden>
+    Add your Cloudflare account ID and API token first. <a href="#" id="openOptions">Open settings</a>
+  </div>
+
+  <section id="setup">
+    <label for="url">Your product's website</label>
+    <div class="row">
+      <input id="url" type="text" placeholder="yourproduct.com" spellcheck="false" autocomplete="off">
+      <button id="go">Start</button>
+    </div>
+    <p class="hint">A domain is enough, e.g. yourproduct.com. You can also enter a page, such as yourproduct.com/about.<br>It works out what problem your product solves, then finds Reddit posts from people stuck on it.</p>
+  </section>
+
+  <section id="status" hidden>
+    <div class="bar"><div id="barfill"></div></div>
+    <div class="statrow">
+      <p id="statusText">Getting ready…</p>
+      <button id="stop" class="stopbtn" hidden>Stop</button>
+    </div>
+    <p id="elapsed" class="elapsed" hidden></p>
+    <div id="meta" class="meta"></div>
+  </section>
+
+  <section id="err" hidden>
+    <div class="errhead">
+      <p id="errtitle" class="errtitle">Run failed</p>
+      <button id="errClose" class="errx" title="Dismiss">×</button>
+    </div>
+    <p id="errText"></p>
+  </section>
+
+  <section id="kwbox" hidden>
+    <div class="rhead">
+      <span id="kwcount"></span>
+      <span id="kwrank" class="dim">ranked by recent posts in an r/SaaS sample</span>
+    </div>
+    <p class="hint" style="margin-bottom:8px">Only checked keywords are searched. "Recent" means posted in the last <span id="recentDays">90</span> days; the lines under each keyword are real post titles from the sample. You can search before sampling finishes.</p>
+    <ul id="kwlist"></ul>
+    <button id="search" class="wide">Search checked keywords</button>
+  </section>
+
+  <section id="results" hidden>
+    <div class="rhead">
+      <span id="rcount"></span>
+      <span id="rsub" class="dim"></span>
+    </div>
+    <ul id="list"></ul>
+  </section>
+
+  <footer>
+    <span class="dim">It never posts for you.</span>
+    <div class="links">
+      <button id="exportReplied" title="Download the list of posts you copied a draft for">Export replied list</button>
+      <button id="importReplied" title="Merge a replied list exported earlier">Import replied list</button>
+      <button id="settings">Settings</button>
+    </div>
+    <input id="repliedFile" type="file" accept="application/json" hidden>
+  </footer>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
