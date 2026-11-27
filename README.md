@@ -1,8 +1,8 @@
-# Reddit Lead Finder
+# Reddit Lead Finder: find customers on Reddit
 
 **A Chrome extension that finds Reddit posts from people stuck on the problem your product solves, and drafts a reply when you ask for one. You edit and post it yourself.**
 
-[中文说明](README.zh-CN.md) · MIT · Chrome (Manifest V3) · runs on your own Cloudflare Workers AI account
+[中文说明](README.zh-CN.md) · MIT · Chrome (Manifest V3) · runs on your own Cloudflare Workers AI account · by [Balance Zhao](https://x.com/balance0014)
 
 If you search Reddit for the words on your landing page, you mostly find competitors and people discussing your category. The people who'd buy often don't know the category exists. They post things like "how do I stop customers canceling after the trial" or "can't get my first 10 users".
 
@@ -109,10 +109,36 @@ test/            node --test, offline
 
 Issues and pull requests are welcome. If the screening lets through a post it shouldn't, paste the title in an issue.
 
+## FAQ
+
+**How do I find customers on Reddit?**  
+Search for the problem your buyers describe, in their words, not for your product category. People who'd buy often don't know the category exists; they post things like "can't get my first 10 users". The extension reads your landing page, writes keywords in the buyers' words, shows real post titles for each so you can check them, and lists the posts where someone is asking for help right now.
+
+**Is it a GummySearch alternative?**  
+For one part of it. GummySearch, a hosted Reddit audience research tool, stopped taking signups on November 30, 2025 and shuts down on December 1, 2026, after it couldn't reach an agreement under Reddit's Data API policies ([its notice](https://gummysearch.com/final-chapter/)). Reddit Lead Finder covers the "find posts from people with this problem" part. It has no audience analytics, saved audiences or alerts, and it searches through the [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift) archive, not Reddit's API.
+
+**Does it post or reply on Reddit for me?**  
+No. It never logs in to Reddit, posts or votes. It drafts a reply when you ask for one, checks it against the subreddit's rules, and you edit and post it yourself.
+
+**Is it free?**  
+Searching is free. Screening posts and drafting replies run on your own Cloudflare Workers AI account, whose free 10,000 neurons a day cover about two full runs (300 posts screened each), before drafts and translation. See [What it costs](#what-it-costs).
+
+**Can it search subreddits outside startups and SaaS?**  
+Yes. It searches 8 startup subreddits by default; edit the list as described in [Searching other subreddits](#searching-other-subreddits).
+
 ## License
 
 MIT
 
 ---
 
-**More from [Balance Zhao](https://github.com/Balance0014):** [Post-quantum blockchain map](https://github.com/Balance0014/post-quantum-blockchains) (open for submissions) · [claim-check](https://github.com/Balance0014/claude-code-claim-check) · [when-to-clear](https://github.com/Balance0014/claude-code-when-to-clear) · [one-person-ai-company](https://github.com/Balance0014/one-person-ai-company) · [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker)
+<!-- more-from:start -->
+## More from Balance Zhao
+
+Open-source tools by [Balance Zhao](https://github.com/Balance0014), an AI and crypto creator who researches post-quantum blockchains. New tools are posted on [X @balance0014](https://x.com/balance0014).
+
+- **Crypto research:** [Post-quantum blockchain map](https://github.com/Balance0014/post-quantum-blockchains) · [Rug-pull and honeypot checker bot for Telegram](https://github.com/Balance0014/telegram-rug-checker) · [Bitcoin and economic cycle dashboard](https://github.com/Balance0014/cycle-board-public)
+- **Claude Code and AI agents:** [Claude Code Stop hook that checks "done" claims](https://github.com/Balance0014/claude-code-claim-check) · [Claude Code token usage report and /clear reminder](https://github.com/Balance0014/claude-code-when-to-clear) · [One-person AI company playbook](https://github.com/Balance0014/one-person-ai-company)
+- **AI video and content:** [Explainer video skill for coding agents](https://github.com/Balance0014/source-to-explainer-video) · [AI pet video storyboard skill](https://github.com/Balance0014/ai-pet-short-video-director) · [Translate English videos to Chinese subtitles](https://github.com/Balance0014/video-translation-x-post) · [Trending GitHub projects to X posts](https://github.com/Balance0014/github-to-x-posts)
+- **Finding users:** **Reddit lead finder Chrome extension** (this repo)
+<!-- more-from:end -->
